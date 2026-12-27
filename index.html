@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عام جديد وحبك أكثر — إلى حنين قلبي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-dark: #16100a;
+      --paper-light: #e7d1a9;
+      --paper-mid: #d6b682;
+      --paper-dark: #a67c46;
+      --ink: #2b1a0f;
+      --ink-soft: #4a2e1b;
+      --wax: #7a1414;
+      --wax-light: #a82020;
+      --gold: #c99a45;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 45%, #2d1e12 0%, #170f08 65%, #0d0804 100%);
+      color: var(--ink);
+      font-family: 'Amiri', serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      padding: 16px;
+    }
+
+    /* Ambient dust particles */
+    .dust-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .dust {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: rgba(255, 224, 150, 0.55);
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(255, 210, 120, 0.6);
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(105vh) translateX(0); opacity: 0; }
+      15% { opacity: 0.7; }
+      85% { opacity: 0.5; }
+      100% { transform: translateY(-10vh) translateX(30px); opacity: 0; }
+    }
+
+    /* Vintage vignette */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at center, transparent 45%, rgba(0,0,0,0.68) 100%);
+      z-index: 2;
+    }
+
+    /* Main scene */
+    .scene {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 780px;
+      min-height: 540px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Antique parchment card */
+    .letter-card {
+      width: 100%;
+      min-height: 490px;
+      position: relative;
+      border-radius: 6px;
+      padding: 46px 50px 58px;
+      background:
+        radial-gradient(ellipse at 20% 15%, rgba(255, 240, 200, 0.45) 0%, transparent 50%),
+        radial-gradient(ellipse at 85% 80%, rgba(120, 74, 30, 0.38) 0%, transparent 55%),
+        radial-gradient(circle at 50% 50%, var(--paper-light) 0%, var(--paper-mid) 68%, var(--paper-dark) 100%);
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.75),
+        inset 0 0 65px rgba(82, 46, 16, 0.55),
+        inset 0 0 12px rgba(45, 24, 8, 0.65);
+      border: 1px solid rgba(110, 70, 32, 0.65);
+      overflow: hidden;
+      transition: transform 0.6s ease, opacity 0.6s ease;
+    }
+
+    /* Paper crease lines & stains */
+    .letter-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, transparent 49.6%, rgba(65, 38, 15, 0.16) 50%, transparent 50.4%),
+        linear-gradient(180deg, transparent 49.7%, rgba(65, 38, 15, 0.12) 50%, transparent 50.3%),
+        repeating-linear-gradient(0deg, rgba(70, 42, 18, 0.035) 0px, rgba(70, 42, 18, 0.035) 1px, transparent 1px, transparent 34px);
+      mix-blend-mode: multiply;
+    }
+
+    /* Decorative vintage border inside */
+    .inner-border {
+      position: absolute;
+      inset: 16px;
+      border: 1px solid rgba(74, 46, 27, 0.32);
+      pointer-events: none;
+    }
+    .inner-border::after {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border: 1px dashed rgba(74, 46, 27, 0.2);
+    }
+
+    /* Corner flourishes */
+    .corner {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: rgba(74, 46, 27, 0.55);
+      pointer-events: none;
+    }
+    .corner.tl { top: 12px; left: 12px; border-top: 2px solid; border-left: 2px solid; }
+    .corner.tr { top: 12px; right: 12px; border-top: 2px solid; border-right: 2px solid; }
+    .corner.bl { bottom: 12px; left: 12px; border-bottom: 2px solid; border-left: 2px solid; }
+    .corner.br { bottom: 12px; right: 12px; border-bottom: 2px solid; border-right: 2px solid; }
+
+    /* Cover Screen */
+    .cover {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 380px;
+      gap: 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cover .eyebrow {
+      font-size: 1rem;
+      color: var(--ink-soft);
+      letter-spacing: 1px;
+      opacity: 0.9;
+    }
+
+    .cover h1 {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      color: var(--ink);
+      line-height: 1.5;
+      text-shadow: 0 1px 0 rgba(255, 240, 200, 0.5);
+    }
+
+    .cover h2 {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.2rem, 2.8vw, 1.6rem);
+      font-weight: 400;
+      color: var(--ink-soft);
+      margin-top: -6px;
+    }
+
+    /* Wax Seal Button */
+    .wax-btn {
+      margin-top: 16px;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      background: radial-gradient(circle at 35% 30%, var(--wax-light) 0%, var(--wax) 62%, #4a0909 100%);
+      box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.48),
+        inset 0 2px 6px rgba(255, 190, 190, 0.3),
+        inset 0 -6px 12px rgba(30, 0, 0, 0.55);
+      color: #f4dfc0;
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .wax-btn::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(244, 223, 192, 0.45);
+    }
+    .wax-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(168, 32, 32, 0.45);
+    }
+    .wax-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Letter Pages */
+    .pages-container {
+      display: none;
+      position: relative;
+      z-index: 2;
+      min-height: 360px;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .pages-container.active {
+      display: flex;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(74, 46, 27, 0.25);
+    }
+    .page-header .page-title {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 1.55rem;
+      color: var(--ink);
+    }
+
+    .page-body {
+      font-size: clamp(1.18rem, 2.3vw, 1.4rem);
+      line-height: 2.15;
+      color: var(--ink);
+      text-align: justify;
+      text-justify: inter-word;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      animation: pageFade 0.65s ease both;
+    }
+
+    .page-body p {
+      text-indent: 18px;
+    }
+
+    .page-body p.signature {
+      text-indent: 0;
+      text-align: left;
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 1.35rem;
+      color: var(--wax);
+      margin-top: 10px;
+    }
+
+    @keyframes pageFade {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+        filter: blur(1px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    /* Controls Bar */
+    .controls {
+      margin-top: 20px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      z-index: 6;
+    }
+    .controls.active {
+      display: flex;
+    }
+
+    .nav-btn {
+      background: rgba(38, 25, 15, 0.88);
+      color: #f0d7a8;
+      border: 1px solid rgba(201, 154, 69, 0.45);
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-family: 'Amiri', serif;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+    .nav-btn:hover:not(:disabled) {
+      background: #472e19;
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .page-indicator {
+      color: #e6cca0;
+      font-size: 1.05rem;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(230, 204, 160, 0.3);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .dot.active {
+      background: var(--gold);
+      transform: scale(1.25);
+    }
+
+    /* Top sound toggle */
+    .sound-btn {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 20;
+      background: rgba(30, 20, 12, 0.78);
+      color: #e6cca0;
+      border: 1px solid rgba(201, 154, 69, 0.35);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-family: 'Amiri', serif;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      .letter-card {
+        padding: 34px 26px 42px;
+        min-height: 450px;
+      }
+      .page-body {
+        font-size: 1.12rem;
+        line-height: 2;
+      }
+      .nav-btn {
+        padding: 8px 14px;
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button class="sound-btn" id="soundToggle" title="صوت حفيف الورق">🔊 الصوت: مفعّل</button>
+  <div class="dust-layer" id="dustLayer"></div>
+
+  <main class="scene">
+    <section class="letter-card" id="letterCard">
+      <div class="inner-border"></div>
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+
+      <!-- Cover -->
+      <div class="cover" id="cover">
+        <div class="eyebrow">رسالة مكتوبة بمداد القلب</div>
+        <h1>عام جديد وحبك أكثر</h1>
+        <h2>إلى حنين قلبي وأجمل أقداري</h2>
+        <button class="wax-btn" id="openBtn" aria-label="افتح الرسالة">افتحي الرسالة</button>
+      </div>
+
+      <!-- Pages -->
+      <div class="pages-container" id="pagesContainer">
+        <div class="page-header">
+          <div class="page-title" id="pageTitle"></div>
+        </div>
+        <div class="page-body" id="pageBody"></div>
+      </div>
+    </section>
+
+    <!-- Navigation Controls -->
+    <nav class="controls" id="controls">
+      <button class="nav-btn" id="prevBtn">→ السابقة</button>
+      <div class="page-indicator">
+        <span id="pageCount">١ / ٦</span>
+        <div class="dots" id="dots"></div>
+      </div>
+      <button class="nav-btn" id="nextBtn">التالية ←</button>
+    </nav>
+  </main>
+
+  <script>
+    const pages = [
+      {
+        title: "بداية العام.. وبدايتي معكِ",
+        paragraphs: [
+          "إلى دفئ أيامي يا حنين، يا نهاية عامي وبداية عامي الذي أتى، يا نعمة تسللت إلى أيامي فحولتها إلى مواسم من الفرح لا تنتهي. أحبك حباً لو وُزّع على العمر كله لاكتفى به العمر وزاد.",
+          "كل عام وأنتِ حبيبتي التي يبدأ العمر بها ويكتمل، كل عام وأنتِ حبيبة عمري وأمنيتي التي أسأل الله أن تبقى معي لأيام وشهور وأعوام لا تُعد."
+        ]
+      },
+      {
+        title: "موطني وطمأنينتي",
+        paragraphs: [
+          "إلى من أحببتها في كل عام وكأنني أحبها للمرة الأولى، إلى الإنسانة التي لا أجد للكلمات قدرة على وصف مكانتها في قلبي. يا حنين، أنتِ لستِ مجرد إنسانة، بل أنتِ الأمنية التي تسكن قلبي، وأتمنى أن تبقى معي وأن تظل عيناكِ موطني وصوتكِ طمأنينتي وقربكِ أجمل ما تهبني إياه الحياة.",
+          "أحبك وكأن قلبي لم يُخلق إلا ليعرفك، وكأن كل ما مضى من عمري كان يمهد لي الطريق إليكِ، وكأن الحياة أحسنت اختياري حين جعلت كل ما مضى من عمري طريقاً يؤدي إليك."
+        ]
+      },
+      {
+        title: "أنيسة السنين",
+        paragraphs: [
+          "أنتِ من آوت إليها روحي، وأنتِ أنيسة السنين ورفيقة المواقف حين تضيق بي الدروب، ومأمني الذي إذا مال الزمان بي اعتدل، وإذا ضاق صدري بكِ اتسع. أنتِ الطمأنينة التي لا تُقاس بالكلمات، ولا تختصرها المسافات، ولا تنقص منها تقلبات الزمان.",
+          "عام مضى وعام جديد يقبل علينا، وأنا أراكِ في كل تفاصيل عمري الصغيرة والكبيرة، أرى فيكِ طمأنينة تسكن قلبي بمجرد حضورك، وبداخلي يقين يملأ روحي بأن الله قد وهبني إنسانة تعرف قدر المودة وتصون عهد المحبة."
+        ]
+      },
+      {
+        title: "كل تفاصيل الحياة",
+        paragraphs: [
+          "ومع بداية هذا العام أود أن أخبركِ بأنني لا أريد من السنين كثرتها بقدر ما أريدها برفقتك. أريد أن يمر العمر ونحن نكتشف في بعضنا أسباباً جديدة للحب، وأن نشيب ونحن نحمل في قلوبنا دهشة اللقاء الأول، وأن تبقى يدكِ في يدي مهما تبدلت بنا الأحوال. أريد أن أعيش معكِ كل تفاصيل الحياة، وأن أكون حاضراً في سعادتك غايتك، وفي حزنك وجعاً يخصني، وفي أبسط تفاصيلك الصغيرة عالماً لا أمل تأمله.",
+          "أنتِ الوطن الذي لا يغادر القلب ولا تبدله الأيام مهما تغيرت، وكأن كل ما تمنيت أن أجده في هذه الحياة قد اجتمع فيكِ، وما تبقى من العمر لا أريده إلا معكِ."
+        ]
+      },
+      {
+        title: "قيمة الحياة بكِ",
+        paragraphs: [
+          "وما أجمل أن يكون في العمر إنسان تصبح الحياة بقربه أجمل، وتصبح الأيام معه أخف، وتصبح تفاصيلها مهما صغرت حكايات لا تُمل منها، وكأن وجوده وحده قادر على أن يمنح كل شيء معنى جديداً. وهذا ما وجدته فيكِ يا حنين، فما عدت أرى أن قيمة الحياة في طولها ولا في عدد أيامها، بل في المعنى الذي يمنحه وجودكِ لها والحنان الذي أجده منكِ والأمان الذي يرافقني كلما كنتِ بقربي.",
+          "ولو خُيّرت بين أن أعيش ألف عام دونكِ أو عاماً واحداً بقربك، لاخترت العام الذي تكونين فيه لي رفيقة العمر وحبيبة الروح وأنيسة القلب.",
+          "يا حنين أنتِ القلب وما الحنين إلا أنتِ وما اشتياق القلب إلا إليكِ، وما أجمل العمر عندما يكون بجانبك."
+        ]
+      },
+      {
+        title: "أمنيتي الدائمة",
+        paragraphs: [
+          "لا أريده أياماً تُعاش فحسب، بل لحظات تجمعني بكِ، وضحكات لا تغيب عن وجهي، وذكريات نصنعها معاً، ونبضاً يلهج بالدعاء إليكِ في كل حين. أريد أن تكوني حاضرة في أيامي، وأن يكون لي من صوتكِ نصيب، ومن ضحكتكِ فرح، ومن قربكِ طمأنينة لا تنتهي. أريد أن أشارككِ العمر لا أن أمر به فقط.",
+          "فكوني لي كما أنتِ دائماً مسكن الروح وأجمل الأقدار وإجابة دعوة لم أكن أعلم أن الله سيجعلها بهذا الجمال. وأما عن العام الجديد فلا أمنية لي فيه أعظم من أن أعيشه معكِ، وأن أراكِ في كل أعوامي القادمة، وأن يظل حبكِ هو أجمل ما يكبر في قلبي مع مرور السنين، وأن تظل الأيام تجمعنا ولا تفرقنا، وأن يظل قلبي يجد فيكِ كل مرة سبباً جديداً ليحبكِ أكثر.",
+          "أحبكِ اليوم أكثر مما أحببتكِ بالأمس، وأكثر مما سوف أحبكِ غداً، وكل عام وأنتِ حنين قلبي وأجمل ما في عمري."
+        ],
+        signature: "— إلى حنين، دائماً وأبداً"
+      }
+    ];
+
+    const arabicDigits = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+    const toAr = (n) => String(n).split("").map(d => arabicDigits[d] || d).join("");
+
+    let currentPage = 0;
+    let soundEnabled = true;
+
+    const cover = document.getElementById("cover");
+    const openBtn = document.getElementById("openBtn");
+    const pagesContainer = document.getElementById("pagesContainer");
+    const pageTitle = document.getElementById("pageTitle");
+    const pageBody = document.getElementById("pageBody");
+    const controls = document.getElementById("controls");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const pageCount = document.getElementById("pageCount");
+    const dotsContainer = document.getElementById("dots");
+    const soundToggle = document.getElementById("soundToggle");
+
+    // Soft paper rustle sound using Web Audio API
+    function playPaperSound() {
+      if (!soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const bufferSize = ctx.sampleRate * 0.16;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.value = 1400;
+        filter.Q.value = 0.7;
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start();
+      } catch (e) {}
+    }
+
+    function renderDots() {
+      dotsContainer.innerHTML = "";
+      pages.forEach((_, idx) => {
+        const d = document.createElement("span");
+        d.className = "dot" + (idx === currentPage ? " active" : "");
+        d.addEventListener("click", () => goToPage(idx));
+        dotsContainer.appendChild(d);
+      });
+    }
+
+    function renderPage() {
+      const p = pages[currentPage];
+      pageTitle.textContent = p.title;
+      pageBody.innerHTML = "";
+      // Re-trigger animation
+      pageBody.style.animation = "none";
+      void pageBody.offsetWidth;
+      pageBody.style.animation = "pageFade 0.6s ease both";
+
+      p.paragraphs.forEach(text => {
+        const el = document.createElement("p");
+        el.textContent = text;
+        pageBody.appendChild(el);
+      });
+      if (p.signature) {
+        const sig = document.createElement("p");
+        sig.className = "signature";
+        sig.textContent = p.signature;
+        pageBody.appendChild(sig);
+      }
+
+      pageCount.textContent = `${toAr(currentPage + 1)} / ${toAr(pages.length)}`;
+      prevBtn.disabled = currentPage === 0;
+      nextBtn.disabled = currentPage === pages.length - 1;
+      renderDots();
+    }
+
+    function goToPage(index) {
+      if (index < 0 || index >= pages.length) return;
+      currentPage = index;
+      playPaperSound();
+      renderPage();
+    }
+
+    openBtn.addEventListener("click", () => {
+      playPaperSound();
+      cover.style.display = "none";
+      pagesContainer.classList.add("active");
+      controls.classList.add("active");
+      renderPage();
+    });
+
+    prevBtn.addEventListener("click", () => goToPage(currentPage - 1));
+    nextBtn.addEventListener("click", () => goToPage(currentPage + 1));
+
+    soundToggle.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundToggle.textContent = soundEnabled ? "🔊 الصوت: مفعّل" : "🔇 الصوت: مكتوم";
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!pagesContainer.classList.contains("active")) return;
+      if (e.key === "ArrowLeft") goToPage(currentPage + 1);
+      if (e.key === "ArrowRight") goToPage(currentPage - 1);
+    });
+
+    // Generate subtle floating dust motes
+    const dustLayer = document.getElementById("dustLayer");
+    for (let i = 0; i < 22; i++) {
+      const mote = document.createElement("span");
+      mote.className = "dust";
+      mote.style.left = Math.random() * 100 + "vw";
+      mote.style.animationDuration = (10 + Math.random() * 16) + "s";
+      mote.style.animationDelay = (-Math.random() * 16) + "s";
+      const size = (2 + Math.random() * 2.5) + "px";
+      mote.style.width = size;
+      mote.style.height = size;
+      dustLayer.appendChild(mote);
+    }
+  </script>
+</body>
+</html>
